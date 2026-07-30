@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07110f" />
+  <title>Veyra Wallet</title>
+</head>
+<body>
+  <div id="app"></div>
+ <!-- ===========================================
+     VEYRA TRANSACTION FLOW
+=========================================== -->
+
+<div id="transactionFlow" class="transaction-flow">
+
+    <div class="flow-card">
+
+        <div id="flowMain">
+
+            <div class="flow-header">
+
+                <div class="flow-logo">
+                    <img src="assets/logo.png" alt="Veyra">
+                </div>
+
+                <div class="flow-title" id="flowTitle">
+                    Sending TRX
+                </div>
+
+                <div class="flow-subtitle" id="flowSubtitle">
+                    Please wait while your transaction is being processed.
+                </div>
+
+            </div>
+
+            <div class="progress-wrap">
+
+                <div class="progress-track">
+                    <div
+                        id="flowProgress"
+                        class="progress-fill">
+                    </div>
+                </div>
+
+                <div
+                    id="flowPercent"
+                    class="progress-value">
+                    0%
+                </div>
+
+            </div>
+
+            <div class="flow-status">
+
+                <div id="stepWallet" class="flow-item active">
+
+                    <div class="flow-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+                        Wallet Verified
+                    </div>
+
+                </div>
+
+                <div id="stepBalance" class="flow-item">
+
+                    <div class="flow-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+                        Checking Balance
+                    </div>
+
+                </div>
+
+                <div id="stepSign" class="flow-item">
+
+                    <div class="flow-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+                        Creating Signature
+                    </div>
+
+                </div>
+
+                <div id="stepBroadcast" class="flow-item">
+
+                    <div class="flow-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+                        Broadcasting Transaction
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="flow-footer">
+
+                <div class="network-box">
+
+                    <span>
+                        Network
+                    </span>
+
+                    <span class="network-online">
+                        TRON Mainnet
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUCCESS -->
+
+        <div id="flowSuccess" class="flow-success">
+
+            <div class="success-circle">
+                ✓
+            </div>
+
+            <h2>
+                Transaction Successful
+            </h2>
+
+            <p>
+                Your transaction has been confirmed.
+            </p>
+
+            <br>
+
+            <div>
+
+                <strong>Amount</strong>
+
+                <div id="successAmount">
+                    --
+                </div>
+
+                <br>
+
+                <strong>Fee</strong>
+
+                <div id="successFee">
+                    --
+                </div>
+
+                <br>
+
+                <strong>TX Hash</strong>
+
+                <div
+                    id="successHash"
+                    style="
+                    word-break:break-all;
+                    color:#00ff95;
+                    margin-top:8px;">
+                </div>
+
+            </div>
+
+            <br>
+
+            <button id="copyHashBtn">
+                Copy Hash
+            </button>
+
+            <button id="explorerBtn">
+                View Explorer
+            </button>
+
+        </div>
+
+        <!-- ERROR -->
+
+        <div id="flowError" class="flow-error">
+
+            <div class="error-circle">
+                ✕
+            </div>
+
+            <h2>
+                Transaction Failed
+            </h2>
+
+            <p id="errorMessage">
+
+                Something went wrong.
+
+            </p>
+
+            <br>
+
+            <button id="retryBtn">
+                Retry
+            </button>
+
+            <button id="closeFlowBtn">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
